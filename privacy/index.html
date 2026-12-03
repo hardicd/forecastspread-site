@@ -25,22 +25,23 @@ code { font-size:.9em; background:var(--panel); padding:1px 5px; }
 <p>ForecastSpread has no accounts, no ads, no analytics and no tracking. The developer keeps nothing about you: the app's relay passes weather requests on without storing them, and the developer only hears from you if you send a problem report or feedback yourself.</p>
 <h2>Your location</h2>
 <p>If you allow it, the app reads your location while it's open to show the weather where you are. It never reads your location in the background.</p>
-<p>Your current location and saved places stay on your iPhone. The app's widgets and your Apple Watch get them from the app, on your own devices.</p>
+<p>Your current location and saved places stay on your iPhone. The name of the town you're in is worked out on your iPhone too. The app's widgets and your Apple Watch get them from the app, on your own devices.</p>
 <h2>Weather services</h2>
 <p>To fetch weather, the app sends the coordinates of the place you're looking at, or the words of a place search, to the services that make the data:</p>
 <ul>
 <li>Open-Meteo, through the ForecastSpread relay below: forecast models, history, air quality, marine and place search</li>
-<li>US National Weather Service and NOAA: alerts, station and airport readings, map layers and hurricane forecasts</li>
+<li>US National Weather Service, through the relay: alerts, station and airport readings, forecast discussions and the map's storm and rain discussions</li>
+<li>NOAA: map layers and hurricane forecasts (it receives only which part of the map to draw)</li>
 <li>Iowa Environmental Mesonet: the latest satellite picture when NOAA's satellite loop is unavailable</li>
-<li>MeteoAlarm: European warnings (it receives only which country's list to download)</li>
-<li>Environment and Climate Change Canada: Canadian warnings (it receives a small area around places in or near Canada)</li>
+<li>MeteoAlarm, through the relay: European warnings (it receives only which country's list to download)</li>
+<li>Environment and Climate Change Canada, through the relay: Canadian warnings (it receives a small area around places in or near Canada)</li>
 <li>Esri ArcGIS: the wildfire map</li>
 <li>Amazon Web Services (NOAA's and ECMWF's open data): GOES satellite lightning files, HRRR future radar and forecast cloud pictures, and the HRRR, GFS and ECMWF rain totals on the map (it receives no location, only which files to send)</li>
-<li>Apple Maps: the map itself and place names</li>
+<li>Apple Maps: the map itself (it receives only which part of the map to draw)</li>
 </ul>
-<p>Like any website, these services also see your IP address. Each handles requests under its own privacy policy. The widgets and background refresh fetch weather for your places the same way.</p>
+<p>Services reached through the relay see the relay's address, never yours. The others, like any website, also see your IP address. Each handles requests under its own privacy policy. The widgets and background refresh fetch weather for your places the same way.</p>
 <h2>The ForecastSpread relay</h2>
-<p>Requests to Open-Meteo go through ForecastSpread's own relay, a small server the developer runs on Cloudflare. It adds the app's Open-Meteo access and limits how often each phone can ask. The relay sees what Open-Meteo sees: the coordinates or search words and your IP address. It passes each request on without storing or logging it, and its request counts last about a minute.</p>
+<p>Requests to Open-Meteo, the National Weather Service, Environment Canada and MeteoAlarm go through ForecastSpread's own relay, a small server the developer runs on Cloudflare. It adds the app's Open-Meteo access and limits how often each phone can ask. The relay sees the coordinates or search words and your IP address. It passes each request on without your IP address and without storing or logging it. Its request counts last about a minute, and it may keep a weather service's answer in memory for a few minutes so the next phone asking the same thing gets it sooner.</p>
 <p>So the relay can tell the real app from other traffic, the iPhone app proves itself with Apple's App Attest. Requests without that proof are still answered, under a stricter limit. App Attest makes a random key on your iPhone, and the relay keeps that key's public half, a counter and the dates it was made and last checked. The key isn't tied to your name, Apple Account, places or weather requests. Deleting the app deletes the key from your iPhone. Cloudflare runs the server under its own privacy policy.</p>
 <h2>On your iPhone</h2>
 <p>Settings, saved places, cached forecasts and forecast-checking history are stored on your iPhone. Deleting the app deletes them.</p>
@@ -49,7 +50,7 @@ code { font-size:.9em; background:var(--panel); padding:1px 5px; }
 <p>Apple handles subscriptions through the App Store. The app only learns which plan is active.</p>
 <p>Where a law requires it, such as in Texas, the plans screen asks Apple or Google Play for your age range (under 13, 13 to 15, 16 to 17, or 18 and up), so it can tell you when a parent or guardian approves purchases. The app doesn't save it, log it or send it anywhere.</p>
 <h2>Problem reports and feedback</h2>
-<p>Report a problem opens an email with the app version and build, device model, iOS version, plan, language and time zone filled in, plus any crash and hang reports on your iPhone. Send feedback opens an email with only the app version and build and your plan filled in. Nothing is sent until you send it, and you can change it first.</p>
+<p>Report a problem opens a message with the app version and build, device model, iOS version, plan, language and time zone filled in, plus any crash and hang reports on your iPhone. Send feedback opens a message with only the app version and build and your plan filled in. Nothing is sent until you send it, and you can change it first.</p>
 <h2>Crash and hang reports</h2>
 <p>When the app crashes, freezes or is closed by iOS, iOS gives the app a report through Apple's MetricKit. The app keeps the last few on your iPhone for up to 30 days. A report says where in the app's code it stopped, with the iOS version and device model. It holds no places, forecasts or account details. Reports leave your iPhone only if you attach them to a problem report or share them from Support.</p>
 <p>Separately, if you share analytics with app developers in the iOS Settings app, Apple may send crash reports to the developer through App Store Connect.</p>
