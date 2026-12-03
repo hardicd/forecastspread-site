@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="assets/icon.png">
 <title>ForecastSpread</title>
-<meta name="description" content="A pixel-art weather app for iPhone and Apple Watch. Your town reacts to the sky; underneath, up to 17 forecast models compared side by side.">
+<meta name="description" content="A pixel-art weather app for iPhone, Apple Watch and Android. Your town reacts to the sky; underneath, up to 17 forecast models compared side by side.">
 <link rel="stylesheet" href="assets/atkinson-hyperlegible.css">
 <style>
-/* Layout: night-sky page in the app's own navy; hero pairs the pitch with a real screenshot, then a strip of live notification art, three feature columns, watch, beta band. Single dark look on purpose: it is the app's look. */
+/* Layout: night-sky page in the app's own navy; hero pairs the pitch with a real screenshot, then a strip of live notification art, three feature columns, watch, download band. Single dark look on purpose: it is the app's look. */
 @font-face { font-family: "ForecastPixel Display"; src: url("assets/ForecastPixel-Display.ttf") format("truetype"); font-display: swap; }
 @font-face { font-family: "ForecastPixel"; src: url("assets/ForecastPixel-Regular.ttf") format("truetype"); font-display: swap; }
 :root {
@@ -57,7 +57,7 @@ header span { font: 1.15rem/1 var(--display); letter-spacing: .04em; }
 .longpress figcaption { text-align: left; }
 
 .alerts { padding-block: 24px 72px; }
-.alerts h2, .features h2, .watch h2, .beta h2 { font: 400 clamp(1.5rem, 3vw, 2rem)/1.2 var(--display); margin: 10px 0 10px; text-wrap: balance; }
+.alerts h2, .features h2, .watch h2, .download h2 { font: 400 clamp(1.5rem, 3vw, 2rem)/1.2 var(--display); margin: 10px 0 10px; text-wrap: balance; }
 .alerts > p { color: var(--dim); margin: 0 0 24px; max-width: 40em; }
 .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .strip figure { margin: 0; border: 2px solid var(--frame); background: var(--panel); }
@@ -77,8 +77,8 @@ header span { font: 1.15rem/1 var(--display); letter-spacing: .04em; }
 .watch video { width: 100%; max-width: 240px; height: auto; display: block; justify-self: center; border: 3px solid var(--frame); border-radius: 44px; }
 .watch p { color: var(--dim); max-width: 36em; margin: 0; }
 
-.beta { border-top: 2px dashed var(--frame); padding-block: 56px 40px; display: grid; gap: 16px; justify-items: start; }
-.beta p { color: var(--dim); margin: 0; max-width: 38em; }
+.download { border-top: 2px dashed var(--frame); padding-block: 56px 40px; display: grid; gap: 16px; justify-items: start; }
+.download p { color: var(--dim); margin: 0; max-width: 38em; }
 footer { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-block: 28px 40px; color: var(--dim); font-size: .9rem; border-top: 1px solid var(--panel); }
 footer a { color: var(--dim); }
 footer .grow { flex: 1 1 auto; }
@@ -106,8 +106,8 @@ footer .grow { flex: 1 1 auto; }
       <h1>Your weather, as a living town.</h1>
       <p>Rain brings out the umbrellas, snow builds a snowman, and storms flash over the rooftops. Underneath the pixel art is a serious forecast: up to 17 weather models side by side, so you can see when they agree.</p>
       <div class="cta">
-        <a class="btn" id="beta-link" href="#beta">Join the iPhone beta</a>
-        <a class="btn" id="android-link" href="#beta">Join the Android beta</a>
+        <a class="btn" href="https://apps.apple.com/app/id6816486726" rel="noopener">Download on the App Store</a>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.forecastspread.android" rel="noopener">Get it on Google Play</a>
         <small>iOS 18 or later, Android 8 or later</small>
       </div>
     </div>
@@ -143,7 +143,7 @@ footer .grow { flex: 1 1 auto; }
       <ul>
         <li>Scenes for sun, fog, rain, storms, snow, hail, dust and smoke, day and night</li>
         <li>Seasonal trees, pumpkins in October, lights in December</li>
-        <li>Home and Lock Screen widgets and Live Activities</li>
+        <li>Home and Lock Screen widgets and Live Activities on iPhone, home-screen widgets on Android</li>
       </ul>
     </div>
     <div>
@@ -176,13 +176,13 @@ footer .grow { flex: 1 1 auto; }
     </div>
   </section>
 
-  <section class="beta" id="beta">
-    <div class="label">Beta</div>
-    <h2>Try it before launch.</h2>
-    <p>The beta is free. On iPhone it runs through Apple's TestFlight app, and on Android through Google Play. Testers get every feature, including the deep tools for weather nerds. No ads, and no data collected.</p>
+  <section class="download" id="download">
+    <div class="label">Download</div>
+    <h2>Free on iPhone and Android.</h2>
+    <p>ForecastSpread is free to download, with Pro and Pro+ plans for the deep tools for weather nerds. No ads and no accounts. Your location and place searches are used only to get your forecast. Forecast and search requests pass through our server to the weather services without being stored, logged or shared. Your saved places are kept on your phone, never on our server.</p>
     <div class="cta">
-      <a class="btn" id="beta-link-2" href="#beta">Join the iPhone beta</a>
-      <a class="btn" id="android-link-2" href="#beta">Join the Android beta</a>
+      <a class="btn" href="https://apps.apple.com/app/id6816486726" rel="noopener">Download on the App Store</a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.forecastspread.android" rel="noopener">Get it on Google Play</a>
     </div>
   </section>
 
@@ -193,22 +193,5 @@ footer .grow { flex: 1 1 auto; }
   </footer>
 </div>
 
-<script>
-  // The public TestFlight link for the "Public beta" group (200-tester limit).
-  const TESTFLIGHT_URL = "https://testflight.apple.com/join/mXdFYaRA";
-  // The Google Play open testing link for the Android beta.
-  const ANDROID_BETA_URL = "https://play.google.com/apps/testing/com.forecastspread.android";
-  const links = [
-    [TESTFLIGHT_URL, ["beta-link", "beta-link-2"], "iPhone beta opens soon"],
-    [ANDROID_BETA_URL, ["android-link", "android-link-2"], "Android beta opens soon"],
-  ];
-  for (const [url, ids, soon] of links) {
-    for (const id of ids) {
-      const a = document.getElementById(id);
-      if (url) { a.href = url; a.rel = "noopener"; }
-      else { a.textContent = soon; a.setAttribute("aria-disabled", "true"); a.removeAttribute("href"); }
-    }
-  }
-</script>
 </body>
 </html>
